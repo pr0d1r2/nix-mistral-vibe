@@ -78,3 +78,4 @@ B10|2026-11-04|`ctrm` gate: non-`spec` char in B9 row|char removed
 B11|2026-11-05|`itok` gate: SPEC.md over ceiling after B9/B10 rows|§C bullets, B5/B7 wording trimmed
 B12|2026-11-14|`assert-pins` dev/flake.lock behind; `itok` over ceiling|`nix flake update nixpkgs-lock` in dev/; §B merged
 B15|2026-11-29|`assert-pins` dev/flake.lock behind nixpkgs-lock after root refresh|`nix flake update nixpkgs-lock` in dev/
+B16|2026-11-30|`assert-pins` dev/flake.lock behind nixpkgs-lock again|`nix flake update` in dev/
