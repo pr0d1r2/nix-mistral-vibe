@@ -79,4 +79,4 @@ B11|2026-11-05|`itok` gate: SPEC.md over ceiling after B9/B10 rows|§C bullets, 
 B12|2026-11-14|`assert-pins` dev/flake.lock behind; `itok` over ceiling|`nix flake update nixpkgs-lock` in dev/; §B merged
 B15|2026-11-29|`assert-pins` dev/flake.lock behind nixpkgs-lock after root refresh|`nix flake update nixpkgs-lock` in dev/
 B16|2026-11-30|`assert-pins` dev/flake.lock behind nixpkgs-lock again|`nix flake update` in dev/
-B17|2026-12-01|`itok` gate: SPEC.md 2000 > 1990 after B16 row|ceiling 1990 → 2100 (B rows grow; cap 3500)
+B17|2026-12-01|`itok` gate: SPEC.md 2000 > 1990 after B16 row|ceiling 1990 → 2100 → 2300 (2049 measured; B rows grow; cap 3500)
