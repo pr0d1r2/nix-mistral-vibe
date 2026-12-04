@@ -165,6 +165,12 @@ let
               pkgs.cargo
               pkgs.rustc
             ];
+            # This package's fixup shrinks the copied vibe-rs RUNPATH again.
+            postFixup =
+              (old.postFixup or "")
+              + lib.optionalString pkgs.stdenv.isLinux ''
+                find $out -path '*/vibe/_bin/vibe-rs' -exec patchelf --add-rpath ${audioLibPath} {} \;
+              '';
           }
         )
       else
@@ -172,6 +178,13 @@ let
   };
 
   python = pkgs.python314;
+
+  # miniaudio in vibe-rs dlopens ALSA and PulseAudio, which NixOS only finds
+  # through the binary's RUNPATH.
+  audioLibPath = lib.makeLibraryPath [
+    pkgs.alsa-lib
+    pkgs.libpulseaudio
+  ];
 
   craneLib = crane.mkLib pkgs;
 
@@ -196,16 +209,17 @@ let
     cargoVendorDir = craneLib.vendorCargoDeps {
       cargoLock = "${src}/vibe/cli-rust/Cargo.lock";
     };
-    # The default `voice` feature pulls in cpal: ALSA on Linux, bindgen
-    # (libclang) on macOS.
-    buildInputs = lib.optionals pkgs.stdenv.isLinux [ pkgs.alsa-lib ];
-    nativeBuildInputs = [
-      pkgs.pkg-config
-      pkgs.libclang
-    ];
-    env = {
-      LIBCLANG_PATH = "${lib.getLib pkgs.libclang}/lib";
-    };
+    # The dependency-only build stubs out every crate in `src`, including
+    # the crossterm that [patch.crates-io] points at vendor/crossterm.
+    # Restore its real sources so the crates built on it compile.
+    extraDummyScript = ''
+      rm -rf $out/cli-rust/vendor/crossterm
+      cp -r ${src}/vibe/cli-rust/vendor/crossterm $out/cli-rust/vendor/crossterm
+    '';
+    # The default `voice` feature compiles the vendored miniaudio, which
+    # loads ALSA at runtime on Linux. The darwin stdenv SDK resolves the
+    # CoreAudio frameworks on its own.
+    nativeBuildInputs = [ pkgs.pkg-config ];
     cargoExtraArgs = "--locked";
     doCheck = false;
   };
