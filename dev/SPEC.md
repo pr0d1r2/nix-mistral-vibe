@@ -57,3 +57,4 @@ B12|2026-11-07|`assert-pins`: dev/ lock behind nixpkgs-lock|`nix flake update` i
 B13|2026-11-10|`assert-pins`: dev/ lock behind nixpkgs-lock|`nix flake update nixpkgs-lock` in dev/
 B14|2026-11-11|`itok` gate: SPEC.md over ceiling after B13 row|dev-lock rows B8/B12/B13 moved to dev/SPEC.md §B
 B18|2026-12-03|`assert-pins`: dev/ lock behind nixpkgs-lock (9aa1957 vs 8c5f4a7)|`nix flake update nixpkgs-lock` in dev/
+B19|2026-12-06|`assert-pins`: dev/ lock behind nixpkgs-lock (02c2b5b vs 64ac961)|`nix flake update` in dev/
