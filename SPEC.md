@@ -84,3 +84,4 @@ B18|2026-12-04|`upstream` workflow red: 3.2.1 deps-only build stubs `[patch]` ve
 B19|2026-12-08|`assert-pins` dev/flake.lock pinned nixpkgs 64ac961, nixpkgs-lock publishes 3c1b4ae|relocked dev/ nixpkgs-lock to d2e1bef (same rev as root lock)
 B20|2026-12-10|`assert-pins` dev/flake.lock pinned nixpkgs 3c1b4ae, nixpkgs-lock publishes 1a67909|`nix flake update` in dev/ (nixpkgs 1a67909, same rev as root lock)
 B21|2026-12-14|`assert-pins` dev/flake.lock pinned nixpkgs 1a67909, nixpkgs-lock publishes d80303f|`nix flake update` in dev/ (nixpkgs d80303f, same rev as root lock)
+B22|2026-12-15|`assert-pins` dev/flake.lock pinned nixpkgs d80303f, nixpkgs-lock publishes 5a607ee|`nix flake update nixpkgs-lock` in dev/ (nixpkgs 5a607ee, same rev as root lock)
