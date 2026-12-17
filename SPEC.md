@@ -77,12 +77,8 @@ B9|2026-11-04|`upstream` workflow red: 3.1.0 build.rs reads `../whats_new/`|cran
 B10|2026-11-04|`ctrm` gate: non-`spec` char in B9 row|char removed
 B11|2026-11-05|`itok` gate: SPEC.md over ceiling after B9/B10 rows|§C bullets, B5/B7 wording trimmed
 B12|2026-11-14|`assert-pins` dev/flake.lock behind; `itok` over ceiling|`nix flake update nixpkgs-lock` in dev/; §B merged
-B15|2026-11-29|`assert-pins` dev/flake.lock behind nixpkgs-lock after root refresh|`nix flake update nixpkgs-lock` in dev/
-B16|2026-11-30|`assert-pins` dev/flake.lock behind nixpkgs-lock again|`nix flake update` in dev/
 B17|2026-12-01|`itok` gate: SPEC.md 2000 > 1990 after B16 row|ceiling 1990 → 2100 → 2300 (2049 measured; B rows grow; cap 3500)
 B18|2026-12-04|`upstream` workflow red: 3.2.1 deps-only build stubs `[patch]` vendor/crossterm → crossterm users E0432|re-sync `nix/vibe.nix` (extraDummyScript, audio RUNPATH); pin v3.2.1
-B19|2026-12-08|`assert-pins` dev/flake.lock pinned nixpkgs 64ac961, nixpkgs-lock publishes 3c1b4ae|relocked dev/ nixpkgs-lock to d2e1bef (same rev as root lock)
-B20|2026-12-10|`assert-pins` dev/flake.lock pinned nixpkgs 3c1b4ae, nixpkgs-lock publishes 1a67909|`nix flake update` in dev/ (nixpkgs 1a67909, same rev as root lock)
-B21|2026-12-14|`assert-pins` dev/flake.lock pinned nixpkgs 1a67909, nixpkgs-lock publishes d80303f|`nix flake update` in dev/ (nixpkgs d80303f, same rev as root lock)
-B22|2026-12-15|`assert-pins` dev/flake.lock pinned nixpkgs d80303f, nixpkgs-lock publishes 5a607ee|`nix flake update nixpkgs-lock` in dev/ (nixpkgs 5a607ee, same rev as root lock)
-B23|2026-12-16|`assert-pins` dev/flake.lock pinned nixpkgs 5a607ee, nixpkgs-lock publishes 30b3644|`nix flake update nixpkgs-lock` in dev/ (nixpkgs 30b3644, same rev as root lock)
+B19|2026-12-08|`assert-pins` dev/flake.lock nixpkgs behind nixpkgs-lock (recurs: B6 B12 B15 B16 B20-B23)|`nix flake update nixpkgs-lock` in dev/ (same rev as root lock)
+B23|2026-12-16|`assert-pins` dev/flake.lock pinned nixpkgs 5a607ee, nixpkgs-lock publishes 30b3644|relocked dev/ to 30b3644
+B24|2026-12-17|`itok` gate: SPEC.md 2468 > 2400 after B23 row|repeat `assert-pins` rows B15 B16 B20-B22 merged into B19
