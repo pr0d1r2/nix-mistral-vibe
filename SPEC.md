@@ -79,6 +79,6 @@ B11|2026-11-05|`itok` gate: SPEC.md over ceiling after B9/B10 rows|§C bullets, 
 B12|2026-11-14|`assert-pins` dev/flake.lock behind; `itok` over ceiling|`nix flake update nixpkgs-lock` in dev/; §B merged
 B17|2026-12-01|`itok` gate: SPEC.md 2000 > 1990 after B16 row|ceiling 1990 → 2100 → 2300 (2049 measured; B rows grow; cap 3500)
 B18|2026-12-04|`upstream` workflow red: 3.2.1 deps-only build stubs `[patch]` vendor/crossterm → crossterm users E0432|re-sync `nix/vibe.nix` (extraDummyScript, audio RUNPATH); pin v3.2.1
-B19|2026-12-08|`assert-pins` dev/flake.lock nixpkgs behind nixpkgs-lock (recurs: B6 B12 B15 B16 B20-B23)|`nix flake update nixpkgs-lock` in dev/ (same rev as root lock)
-B23|2026-12-16|`assert-pins` dev/flake.lock pinned nixpkgs 5a607ee, nixpkgs-lock publishes 30b3644|relocked dev/ to 30b3644
+B19|2026-12-08|`assert-pins` dev/flake.lock nixpkgs behind nixpkgs-lock (recurs: B6 B12 B15 B16 B20-B23 B25)|`nix flake update nixpkgs-lock` in dev/ (same rev as root lock)
 B24|2026-12-17|`itok` gate: SPEC.md 2468 > 2400 after B23 row|repeat `assert-pins` rows B15 B16 B20-B22 merged into B19
+B25|2026-12-22|`assert-pins` dev/flake.lock pinned nixpkgs 30b3644, nixpkgs-lock publishes 5d67bbb|`nix flake update` in dev/ (5d67bbb)
